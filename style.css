@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #16001f, #45004f, #12001a);
+    color: white;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 80, 170, .25), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(120, 80, 255, .25), transparent 30%);
+    z-index: -2;
+}
+
+.birthday-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    animation: fadeIn 1s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+.heart-icon,
+.big-heart {
+    font-size: 80px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.emoji {
+    font-size: 100px;
+    animation: float 2s infinite ease-in-out;
+}
+
+.cake {
+    font-size: 120px;
+    animation: cakePop 1s ease;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 20px 0 12px;
+}
+
+h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.7;
+    opacity: .9;
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 28px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff4fa3, #a855f7);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(255, 70, 170, .35);
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.message {
+    margin: 18px 0;
+}
+
+.forever {
+    margin-top: 30px;
+    font-size: 22px;
+    color: #ff9ed0;
+}
+
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 55px;
+    animation: balloonUp 7s linear forwards;
+    z-index: -1;
+}
+
+.confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 18px;
+    top: -30px;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+@keyframes cakePop {
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes balloonUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+@keyframes confettiFall {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    .cake {
+        font-size: 90px;
+    }
+
+    .emoji {
+        font-size: 80px;
+    }
+
+    .heart-icon,
+    .big-heart {
+        font-size: 65px;
+    }
+      }
